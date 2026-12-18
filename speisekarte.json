@@ -1,0 +1,20 @@
+{
+  "titel": "KÖ Billard Bistro Füssen",
+  "fusszeile": "Alle Preise in Euro inkl. MwSt. – Fragen zu Allergenen und Zusatzstoffen beantwortet gern unser Personal.",
+  "bereiche": {
+    "essen": { "name": "Essen", "kategorien": ["Warme Küche", "Snacks"] },
+    "getraenke": { "name": "Getränke", "kategorien": ["Alkoholfrei", "Bier", "Heißgetränke"] }
+  },
+  "gerichte": [
+    { "id": "g1", "bereich": "essen", "kategorie": "Warme Küche", "name": "Schnitzel mit Pommes", "menge": "", "preis": 12.9, "text": "Paniertes Schweineschnitzel mit Pommes und Salat", "foto": "", "aus": false, "veg": false, "tipp": true, "allergene": "" },
+    { "id": "g2", "bereich": "essen", "kategorie": "Warme Küche", "name": "Currywurst mit Pommes", "menge": "", "preis": 8.5, "text": "", "foto": "", "aus": false, "veg": false, "tipp": false, "allergene": "" },
+    { "id": "g3", "bereich": "essen", "kategorie": "Warme Küche", "name": "Pizza Margherita", "menge": "", "preis": 8.9, "text": "Tomate, Mozzarella, Basilikum", "foto": "", "aus": false, "veg": true, "tipp": false, "allergene": "" },
+    { "id": "g4", "bereich": "essen", "kategorie": "Snacks", "name": "Toast Hawaii", "menge": "", "preis": 6.5, "text": "", "foto": "", "aus": false, "veg": false, "tipp": false, "allergene": "" },
+    { "id": "g5", "bereich": "essen", "kategorie": "Snacks", "name": "Brezel mit Butter", "menge": "", "preis": 2.8, "text": "", "foto": "", "aus": false, "veg": true, "tipp": false, "allergene": "" },
+    { "id": "g6", "bereich": "getraenke", "kategorie": "Alkoholfrei", "name": "Cola", "menge": "0,4 l", "preis": 3.2, "text": "", "foto": "", "aus": false, "veg": false, "tipp": false, "allergene": "" },
+    { "id": "g7", "bereich": "getraenke", "kategorie": "Alkoholfrei", "name": "Apfelschorle", "menge": "0,4 l", "preis": 3.2, "text": "", "foto": "", "aus": false, "veg": false, "tipp": false, "allergene": "" },
+    { "id": "g8", "bereich": "getraenke", "kategorie": "Bier", "name": "Weißbier", "menge": "0,5 l", "preis": 4.2, "text": "", "foto": "", "aus": false, "veg": false, "tipp": false, "allergene": "" },
+    { "id": "g9", "bereich": "getraenke", "kategorie": "Bier", "name": "Helles", "menge": "0,5 l", "preis": 4.0, "text": "", "foto": "", "aus": false, "veg": false, "tipp": false, "allergene": "" },
+    { "id": "g10", "bereich": "getraenke", "kategorie": "Heißgetränke", "name": "Kaffee", "menge": "Tasse", "preis": 2.5, "text": "", "foto": "", "aus": false, "veg": false, "tipp": false, "allergene": "" }
+  ]
+}

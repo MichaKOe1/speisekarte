@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  Speisekarte  ·  © 2026 E. Weidle  ·  Urheber: E. Weidle
+  App, Programmcode, Texte und Gestaltung (ohne das Logo des KÖ Billard Bistro).
+  Lizenz: Kostenlose Nutzung erlaubt. Weitergabe nur unverändert und mit diesem Hinweis. Verkauf und Veröffentlichung unter anderem Namen sind nicht erlaubt.
+  Nutzung auf eigene Gefahr – ohne Gewähr.
+  Versionen: 0.1 (18.12.2026, erste Fassung), entwickelt von E. Weidle (BV Q-Club e.V.)
+  ================================================================
+-->
+<html lang="de" data-urheber="E. Weidle">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Speisekarte"><meta name="application-name" content="Speisekarte"><meta name="theme-color" content="#1f5f45">
+<link rel="apple-touch-icon" href="logo-bistro.png">
+<title>Speisekarte · KÖ Billard Bistro Füssen</title>
+<meta name="author" content="E. Weidle">
+<meta name="creator" content="E. Weidle">
+<meta name="license" content="Kostenlose Nutzung erlaubt. Weitergabe nur unverändert und mit diesem Hinweis. Verkauf und Veröffentlichung unter anderem Namen sind nicht erlaubt.">
+<meta name="generator" content="Speisekarte von E. Weidle">
+<meta name="copyright" content="© 2026 E. Weidle – App „Speisekarte“, Programmcode und Gestaltung.">
+<style>
+:root{--felt:#1f5f45;--felt-d:#164633;--felt-l:#e7f1ec;--ink:#1d2421;--mute:#6b7570;--line:#d9dfdc;--bg:#f6f7f5;--gold:#c49a2c;--warn:#b5541c;color-scheme:light only}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+header{background:var(--felt);color:#fff;padding:8px 16px;box-shadow:0 2px 6px rgba(0,0,0,.15);flex:none;position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:14px}
+.blogo{height:56px;width:auto;display:block;flex:none}
+.ttl{flex:1;min-width:0}
+.ttl h1{margin:0;font-size:24px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl .sub{font-size:13px;opacity:.85}
+.hlogo-wrap{display:flex;flex-direction:column;align-items:center;flex:none}
+.hlogo{height:54px;box-sizing:border-box;padding:4px 0;background:#000;border:1px solid var(--gold);border-radius:10px;overflow:hidden;display:block}
+.hlogo-in{display:block;height:100%;padding:3px 5px;box-sizing:border-box;background:var(--felt);border-radius:4px}
+.hlogo-svg{display:block;height:100%;width:auto;color:#fff}
+.appver{display:block;text-align:center;font-size:11px;letter-spacing:.03em;color:#d6e8df;margin-top:3px;white-space:nowrap}
+main{flex:1 0 auto;display:flex;flex-direction:column;padding:14px 16px}
+footer.copy{text-align:center;font-size:11px;color:var(--mute);padding:4px 12px 10px;flex:none}
+.note{text-align:center;color:var(--mute);font-size:14px;margin:4px 0 10px}
+
+/* Startbildschirm */
+.start{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:340px}
+.side{border:0;border-radius:22px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 18px rgba(0,0,0,.15);transition:transform .08s}
+.side:active{transform:translateY(3px)}
+.side.essen{background:linear-gradient(180deg,#2e7d5c 0%,var(--felt) 60%,var(--felt-d) 100%)}
+.side.getraenke{background:linear-gradient(180deg,#355f9e 0%,#2c4f8c 60%,#223e6e 100%)}
+.side .ic{font-size:clamp(70px,12vw,140px);line-height:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.side .nm{font-size:clamp(36px,6vw,72px);font-weight:800;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.side .ct{font-size:16px;opacity:.85}
+.side .go{margin-top:6px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 22px;font-size:18px;font-weight:600}
+
+/* Kartenansicht */
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:0;z-index:10;background:var(--bg);padding:6px 0}
+.back{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;font-weight:600;font-size:17px}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:none;padding:10px 18px;font-weight:700;font-size:17px}
+.seg button.on{background:var(--felt);color:#fff}
+.seg button.on.g{background:#2c4f8c}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600}
+.kat{margin:8px 0 18px}
+.kat h2{margin:0 0 10px;font-size:22px;color:var(--felt);border-bottom:3px solid var(--gold);padding-bottom:4px;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{border:1px solid var(--line);background:#fff;border-radius:16px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column;box-shadow:0 2px 6px rgba(0,0,0,.06);position:relative}
+.tile:active{transform:scale(.98)}
+.ph{aspect-ratio:4/3;width:100%;background:var(--felt-l);display:flex;align-items:center;justify-content:center;font-size:56px;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.tn{font-size:19px;font-weight:700;line-height:1.2}
+.tm{font-size:14px;color:var(--mute)}
+.tp{margin-top:auto;padding-top:6px;font-size:22px;font-weight:800;color:var(--felt);font-variant-numeric:tabular-nums}
+.badges{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap}
+.bd{background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.bd.tipp{background:var(--gold);color:#111}
+.bd.veg{color:#2f7a2f}
+.tile.aus .ph,.tile.aus .tb{opacity:.4}
+.tile.aus .tp{color:var(--warn);opacity:1}
+.ausband{position:absolute;top:38%;left:0;right:0;text-align:center;background:rgba(181,84,28,.92);color:#fff;font-weight:800;font-size:18px;padding:6px 0}
+
+/* Detail */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.dlg[hidden]{display:none}
+.dbox{background:#fff;border-radius:20px;width:min(720px,100%);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.dbox .ph{aspect-ratio:16/10;font-size:110px}
+.dbody{padding:16px 20px 20px}
+.dbody h3{margin:0;font-size:30px}
+.dbody .tm{font-size:17px}
+.dbody .txt{font-size:18px;margin:10px 0}
+.dbody .all{font-size:15px;color:var(--mute)}
+.dfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.dfoot .tp{font-size:32px;padding:0}
+.close{border:0;border-radius:12px;background:var(--felt);color:#fff;font-weight:700;font-size:18px;padding:12px 24px}
+.fz{text-align:center;color:var(--mute);font-size:14px;margin:6px 0 0}
+
+@media (max-width:700px){.start{grid-template-columns:1fr}.ttl h1{font-size:18px}.blogo{height:42px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <img class="blogo" src="logo-bistro-weiss.png" alt="KÖ Billard Bistro Füssen" id="blogo">
+    <div class="ttl"><h1 id="h1">Speisekarte</h1><div class="sub" id="sub"></div></div>
+    <div class="hlogo-wrap"><div class="hlogo"><span class="hlogo-in"><svg class="hlogo-svg" viewBox="0 10 1516 505" role="img" aria-label="Logo E. Weidle" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="logoStreak" gradientUnits="userSpaceOnUse" x1="690" y1="0" x2="1490" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity=".95"/><stop offset=".7" stop-color="currentColor" stop-opacity=".55"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/></linearGradient></defs><ellipse cx="352" cy="263" rx="336" ry="240" stroke-width="12"/><ellipse cx="352" cy="263" rx="318" ry="224" stroke-width="5" opacity=".6"/><rect x="114" y="156" width="476" height="226" rx="24" stroke-width="5" opacity=".5"/><path d="M190 182 H245 V236 L318 180 L326 252 L268 318 V262 L188 316 Z" fill="currentColor" stroke-width="4"/><path d="M122 355 H278 L430 177 H580" stroke-width="14"/><path d="M415 254 C440 232 462 244 474 251 C490 260 508 262 524 246" stroke-width="11"/><path d="M350 316 C376 296 398 306 414 312 C432 319 456 322 480 306" stroke-width="11"/><g fill="url(#logoStreak)" stroke="none"><path d="M722 58 C828.74 47 1018.5 47 1315 56.5 C1018.5 69 828.74 69 722 58 Z"/><path d="M815 168 C919.94 157 1106.5 157 1398 166.5 C1106.5 179 919.94 179 815 168 Z"/><path d="M878 265 C987.62 254 1182.5 254 1487 263.5 C1182.5 276 987.62 276 878 265 Z"/><path d="M805 368 C909.58 357 1095.5 357 1386 366.5 C1095.5 379 909.58 379 805 368 Z"/><path d="M690 475 C796.56 464 986.0 464 1282 473.5 C986.0 486 796.56 486 690 475 Z"/></g></svg></span></div><span class="appver" id="appver"></span></div>
+  </div>
+</header>
+<main id="view"></main>
+<footer class="copy">© 2026 E. Weidle · „Speisekarte“ · Kostenlose Nutzung auf eigene Gefahr – ohne Gewähr.</footer>
+<div id="dlg" class="dlg" hidden><div class="dbox" id="dbox"></div></div>
+
+<script>
+/* © 2026 E. Weidle – „Speisekarte“. Urheber: E. Weidle (BV Q-Club e.V.). Weitergabe nur unverändert mit diesem Hinweis. */
+var URHEBER='© 2026 E. Weidle – Speisekarte';
+var APP_VERSION='0.1', APP_DATE='18.12.2026';
+var K_DATA='sk-karte-v1';
+var ICON={essen:'🍽️',getraenke:'🍺'};
+var IDLE_MS=3*60*1000;      /* nach 3 Minuten ohne Berührung zurück zur Übersicht */
+var PULL_MS=2*60*1000;      /* alle 2 Minuten nach einer neuen Karte schauen */
+
+function $(s){return document.querySelector(s);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function euro(x){var n=Number(x);if(!isFinite(n))return '';return n.toFixed(2).replace('.',',')+' €';}
+function safePath(p){p=String(p||'').trim();return /^fotos\/[A-Za-z0-9._-]+$/.test(p)?p:'';}
+
+/* ---------- Daten ---------- */
+var DEMO={"titel":"KÖ Billard Bistro Füssen","fusszeile":"Beispielkarte","bereiche":{"essen":{"name":"Essen","kategorien":["Warme Küche"]},"getraenke":{"name":"Getränke","kategorien":["Alkoholfrei"]}},"gerichte":[{"id":"d1","bereich":"essen","kategorie":"Warme Küche","name":"Schnitzel mit Pommes","preis":12.9,"tipp":true},{"id":"d2","bereich":"getraenke","kategorie":"Alkoholfrei","name":"Cola","menge":"0,4 l","preis":3.2}]};
+var KARTE=null, karteTxt='', quelle='';
+try{var c=localStorage.getItem(K_DATA);if(c){KARTE=JSON.parse(c);karteTxt=c;quelle='gespeichert';}}catch(e){}
+function gueltig(k){return k&&typeof k==='object'&&k.bereiche&&Array.isArray(k.gerichte);}
+function laden(){
+  return fetch('speisekarte.json?nc='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+    var k=JSON.parse(t);if(!gueltig(k))throw 0;
+    quelle='aktuell';
+    if(t!==karteTxt){karteTxt=t;KARTE=k;try{localStorage.setItem(K_DATA,t);}catch(e){}if(!$('#dlg').hidden&&detailId&&!finde(detailId))schliessen();render();}
+  }).catch(function(){if(!KARTE){KARTE=DEMO;quelle='beispiel';render();}});
+}
+function finde(id){return (KARTE.gerichte||[]).filter(function(g){return g.id===id;})[0];}
+function bereich(b){return (KARTE.bereiche&&KARTE.bereiche[b])||{name:b==='essen'?'Essen':'Getränke',kategorien:[]};}
+function liste(b){return (KARTE.gerichte||[]).filter(function(g){return g&&g.bereich===b&&g.name;});}
+function kategorien(b){var ks=(bereich(b).kategorien||[]).slice();
+  liste(b).forEach(function(g){var k=g.kategorie||'Weiteres';if(ks.indexOf(k)<0)ks.push(k);});
+  return ks.filter(function(k){return liste(b).some(function(g){return (g.kategorie||'Weiteres')===k;});});}
+
+/* ---------- Anzeige ---------- */
+var view='start', detailId='';
+function kopf(){
+  $('#h1').textContent=view==='start'?'Speisekarte':bereich(view).name;
+  $('#sub').textContent=(KARTE&&KARTE.titel)||'';
+}
+function render(){if(!KARTE)return;kopf();if(view==='start')renderStart();else renderKarte(view);}
+function renderStart(){
+  var h='';if(quelle==='beispiel')h+='<div class="note">Noch keine Speisekarte gefunden – Beispielansicht.</div>';
+  h+='<div class="start">';
+  ['essen','getraenke'].forEach(function(b){var n=liste(b).length;
+    h+='<button type="button" class="side '+b+'" data-act="open" data-v="'+b+'"><span class="ic">'+ICON[b]+'</span><span class="nm">'+esc(bereich(b).name)+'</span><span class="ct">'+n+(n===1?' Angebot':' Angebote')+'</span><span class="go">Antippen ›</span></button>';});
+  h+='</div>';
+  if(KARTE.fusszeile)h+='<p class="fz">'+esc(KARTE.fusszeile)+'</p>';
+  $('#view').innerHTML=h;window.scrollTo(0,0);
+}
+function foto(g,b){var p=safePath(g.foto);return p?'<img src="'+esc(p)+'" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+ICON[b]+'\'">':ICON[b];}
+function renderKarte(b){
+  var ks=kategorien(b),h='<div class="bar"><button type="button" class="back" data-act="home">‹ Übersicht</button>'+
+    '<div class="seg"><button type="button" class="'+(b==='essen'?'on':'')+'" data-act="open" data-v="essen">'+ICON.essen+' '+esc(bereich('essen').name)+'</button><button type="button" class="'+(b==='getraenke'?'on g':'')+'" data-act="open" data-v="getraenke">'+ICON.getraenke+' '+esc(bereich('getraenke').name)+'</button></div>';
+  if(ks.length>1)h+='<div class="chips">'+ks.map(function(k,i){return '<button type="button" class="chip" data-act="jump" data-v="'+i+'">'+esc(k)+'</button>';}).join('')+'</div>';
+  h+='</div>';
+  if(!ks.length)h+='<p class="note">Hier steht noch nichts auf der Karte.</p>';
+  ks.forEach(function(k,i){
+    h+='<section class="kat" id="kat'+i+'"><h2>'+esc(k)+'</h2><div class="grid">';
+    liste(b).filter(function(g){return (g.kategorie||'Weiteres')===k;}).forEach(function(g){
+      h+='<button type="button" class="tile'+(g.aus?' aus':'')+'" data-act="detail" data-v="'+esc(g.id)+'"><div class="ph">'+foto(g,b)+'</div>'+
+        '<div class="badges">'+(g.tipp?'<span class="bd tipp">★ Tipp</span>':'')+(g.veg?'<span class="bd veg">🌱 vegetarisch</span>':'')+'</div>'+
+        (g.aus?'<div class="ausband">Heute leider aus</div>':'')+
+        '<div class="tb"><span class="tn">'+esc(g.name)+'</span>'+(g.menge?'<span class="tm">'+esc(g.menge)+'</span>':'')+'<span class="tp">'+euro(g.preis)+'</span></div></button>';});
+    h+='</div></section>';});
+  if(KARTE.fusszeile)h+='<p class="fz">'+esc(KARTE.fusszeile)+'</p>';
+  $('#view').innerHTML=h;var bar=$('.bar');if(bar)bar.style.top=$('header').offsetHeight+'px';
+}
+function zeigeDetail(id){var g=finde(id);if(!g)return;detailId=id;var b=g.bereich;
+  $('#dbox').innerHTML='<div class="ph">'+foto(g,b)+'</div><div class="dbody"><h3>'+esc(g.name)+'</h3>'+(g.menge?'<div class="tm">'+esc(g.menge)+'</div>':'')+
+    '<div style="display:flex;gap:6px;margin-top:6px">'+(g.tipp?'<span class="bd tipp">★ Tipp des Hauses</span>':'')+(g.veg?'<span class="bd veg">🌱 vegetarisch</span>':'')+(g.aus?'<span class="bd" style="background:var(--warn);color:#fff">Heute leider aus</span>':'')+'</div>'+
+    (g.text?'<div class="txt">'+esc(g.text)+'</div>':'')+(g.allergene?'<div class="all">Allergene / Zusatzstoffe: '+esc(g.allergene)+'</div>':'')+
+    '<div class="dfoot"><span class="tp">'+euro(g.preis)+'</span><button type="button" class="close" data-act="close">Schließen</button></div></div>';
+  $('#dlg').hidden=false;}
+function schliessen(){$('#dlg').hidden=true;$('#dbox').innerHTML='';detailId='';}
+
+document.addEventListener('click',function(e){
+  if(e.target===$('#dlg')){schliessen();return;}
+  var el=e.target.closest('[data-act]');if(!el)return;var a=el.dataset.act,v=el.dataset.v;
+  if(a==='open'){view=v;render();window.scrollTo(0,0);}
+  else if(a==='home'){view='start';render();}
+  else if(a==='jump'){var s=$('#kat'+v);if(s){var y=s.getBoundingClientRect().top+window.scrollY-($('header').offsetHeight+$('.bar').offsetHeight+10);window.scrollTo({top:y,behavior:'smooth'});}}
+  else if(a==='detail')zeigeDetail(v);
+  else if(a==='close')schliessen();
+});
+
+/* ---------- Nach einer Weile zurück zur Übersicht ---------- */
+var idleT=0;
+function aktiv(){clearTimeout(idleT);idleT=setTimeout(function(){schliessen();if(view!=='start'){view='start';render();}},IDLE_MS);}
+['touchstart','mousedown','scroll','keydown'].forEach(function(ev){document.addEventListener(ev,aktiv,{passive:true});});
+
+/* ---------- Automatische Update-Prüfung der App ---------- */
+var updVer='';
+function cmpVer(a,b){a=String(a).split('.').map(Number);b=String(b).split('.').map(Number);for(var i=0;i<Math.max(a.length,b.length);i++){var x=a[i]||0,y=b[i]||0;if(x!==y)return x>y?1:-1;}return 0;}
+function checkUpdate(){if(!/^https?:/.test(location.protocol))return;
+  fetch(location.href.replace(/[?#].*$/,'')+'?nc='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){
+    var m=/var APP_VERSION='([0-9.]+)'/.exec(t||'');if(m&&cmpVer(m[1],APP_VERSION)>0){updVer=m[1];tryUpdate();}}).catch(function(){});}
+function tryUpdate(){if(!updVer||!$('#dlg').hidden)return;location.replace(location.href.replace(/[?#].*$/,'')+'?v='+updVer);}
+setInterval(checkUpdate,5*60*1000);setTimeout(checkUpdate,20000);setInterval(tryUpdate,30000);
+
+/* ---------- Start ---------- */
+$('#appver').textContent='Version '+APP_VERSION;
+$('#blogo').onerror=function(){this.style.display='none';};
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')laden();});
+render();laden();setInterval(laden,PULL_MS);aktiv();
+try{console.info(URHEBER+' · Version '+APP_VERSION);}catch(e){}
+</script>
+</body>
+</html>
