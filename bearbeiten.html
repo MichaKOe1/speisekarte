@@ -5,7 +5,7 @@
   App, Programmcode, Texte und Gestaltung (ohne das Logo des KÖ Billard Bistro).
   Lizenz: Kostenlose Nutzung erlaubt. Weitergabe nur unverändert und mit diesem Hinweis. Verkauf und Veröffentlichung unter anderem Namen sind nicht erlaubt.
   Nutzung auf eigene Gefahr – ohne Gewähr.
-  Versionen: 0.1 (18.12.2026, erste Fassung), entwickelt von E. Weidle (BV Q-Club e.V.)
+  Versionen: 0.1 (18.12.2026, erste Fassung), 0.2 (29.12.2026, Veröffentlichen klappt auch, wenn der Zugangsschlüssel erst nach dem Bearbeiten eingetragen wird), entwickelt von E. Weidle (BV Q-Club e.V.)
   ================================================================
 -->
 <html lang="de" data-urheber="E. Weidle">
@@ -118,7 +118,7 @@ ol.help{padding-left:20px;margin:6px 0}ol.help li{margin:4px 0}
 <script>
 /* © 2026 E. Weidle – „Speisekarte“ (Bearbeiten). Urheber: E. Weidle (BV Q-Club e.V.). Weitergabe nur unverändert mit diesem Hinweis. */
 var URHEBER='© 2026 E. Weidle – Speisekarte (Bearbeiten)';
-var APP_VERSION='0.1', APP_DATE='18.12.2026';
+var APP_VERSION='0.2', APP_DATE='29.12.2026';
 var K_CFG='sk-edit-cfg-v1', K_DRAFT='sk-edit-draft-v1';
 var BER=['essen','getraenke'], ICON={essen:'🍽️',getraenke:'🍺'};
 
@@ -155,7 +155,7 @@ function laden(force){
   var p;
   if(ghOn())p=api('GET','speisekarte.json').then(function(j){return {k:JSON.parse(b64dec(j.content)),sha:j.sha};},function(e){if(e.status===404)return {k:clone(LEER),sha:null,neu:true};throw e;});
   else p=fetch('speisekarte.json?nc='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('nicht gefunden');return r.json();}).then(function(k){return {k:k,sha:null};},function(){return {k:clone(LEER),sha:null};});
-  p.then(function(r){D={karte:norm(r.k),sha:r.sha,fotos:{},weg:[],dirty:false};saveDraft();render();if(r.neu)toast('Auf GitHub gibt es noch keine Speisekarte – sie wird beim ersten Veröffentlichen angelegt.',6000);})
+  p.then(function(r){var basis=JSON.stringify(r.k);D={karte:norm(r.k),sha:r.sha,basis:basis,fotos:{},weg:[],dirty:false};saveDraft();render();if(r.neu)toast('Auf GitHub gibt es noch keine Speisekarte – sie wird beim ersten Veröffentlichen angelegt.',6000);})
    .catch(function(e){render();$('#stat').className='stat dirty';$('#stat').textContent='⚠ Laden fehlgeschlagen: '+e.message;if(e.status===401||e.status===403||e.status===404)setupDlg('Der Zugriff auf GitHub hat nicht geklappt ('+e.message+'). Bitte die Einstellungen prüfen.');});
 }
 function norm(k){k=k&&typeof k==='object'?k:clone(LEER);k.bereiche=k.bereiche||{};
@@ -259,18 +259,21 @@ function publish(){
   if(!ghOn()){setupDlg('Zum Veröffentlichen muss einmal GitHub eingerichtet werden.');return;}
   busy=true;var steps=Object.keys(D.fotos),n=0,total=steps.length;
   var info=function(t){$('#stat').className='stat';$('#stat').textContent='⏳ '+t;};
-  var chain=Promise.resolve();
+  /* Entwurf entstand ohne GitHub-Zugang: Kennung (sha) nachholen – aber nur, wenn die Karte dort noch dem geladenen Stand entspricht */
+  var chain=D.sha?Promise.resolve():api('GET','speisekarte.json').then(function(j){
+    if(!D.basis||JSON.stringify(JSON.parse(b64dec(j.content)))!==D.basis){var er=new Error('Stand weicht ab');er.status=409;throw er;}
+    D.sha=j.sha;saveDraft();},function(e){if(e.status!==404)throw e;});
   steps.forEach(function(p){chain=chain.then(function(){n++;info('Lade Foto '+n+' von '+total+' hoch …');
     return api('PUT',p,{message:'Speisekarte: Foto '+p,content:D.fotos[p].split(',')[1],branch:CFG.branch||'main'}).then(function(){delete D.fotos[p];saveDraft();});});});
   chain.then(function(){info('Speichere die Karte …');
     var body={message:'Speisekarte aktualisiert',content:b64enc(JSON.stringify(D.karte,null,2)+'\n'),branch:CFG.branch||'main'};if(D.sha)body.sha=D.sha;
     return api('PUT','speisekarte.json',body);})
-  .then(function(r){D.sha=r.content&&r.content.sha;D.dirty=false;var weg=D.weg.slice();D.weg=[];saveDraft();
+  .then(function(r){D.sha=r.content&&r.content.sha;D.basis=JSON.stringify(D.karte);D.dirty=false;var weg=D.weg.slice();D.weg=[];saveDraft();
     weg.forEach(function(p){api('GET',p).then(function(j){return api('DELETE',p,{message:'Speisekarte: altes Foto entfernt',sha:j.sha,branch:CFG.branch||'main'});}).catch(function(){});});
     busy=false;render();
     $('#dbox').innerHTML='<h3>✔ Veröffentlicht</h3><div class="okbox">Die Karte ist auf GitHub gespeichert.</div><p>GitHub braucht meist <b>1–2 Minuten</b>, bis die neue Karte im Netz steht. Die Tablets holen sie sich danach von selbst (spätestens nach weiteren 2 Minuten) – niemand muss an die Tablets.</p><div class="dnav"><span></span><button type="button" class="b3d" data-act="close">OK</button></div>';$('#dlg').hidden=false;})
   .catch(function(e){busy=false;status();
-    var m=e.status===409||(e.status===422&&/sha/i.test(e.message))?'Die Karte wurde inzwischen an anderer Stelle geändert. Bitte eine Sicherung herunterladen, dann „Neu laden“ und die Änderungen erneut machen.':
+    var m=e.status===409||(e.status===422&&/sha/i.test(e.message))?'Die Karte wurde inzwischen an anderer Stelle geändert. Bitte zuerst eine Sicherung herunterladen, dann „Neu laden“ und die Änderungen erneut machen. Neue Fotos sind nicht in der Sicherung enthalten.':
       (e.status===401||e.status===403)?'GitHub hat den Zugang abgelehnt. Ist der Zugangsschlüssel abgelaufen? Bitte unter „Einstellungen“ einen neuen eintragen.':'Fehler: '+e.message+' – bitte Internetverbindung prüfen und nochmals versuchen. Es ist nichts verloren.';
     $('#dbox').innerHTML='<h3>⚠ Nicht veröffentlicht</h3><div class="warnbox">'+esc(m)+'</div><div class="dnav"><span></span><button type="button" class="b3d" data-act="close">OK</button></div>';$('#dlg').hidden=false;});
 }
