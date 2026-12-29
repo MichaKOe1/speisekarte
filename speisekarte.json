@@ -20,48 +20,6 @@
   },
   "gerichte": [
     {
-      "id": "g1",
-      "bereich": "essen",
-      "kategorie": "Warme Küche",
-      "name": "Schnitzel mit Pommes",
-      "menge": "",
-      "preis": 12.9,
-      "text": "Paniertes Schweineschnitzel mit Pommes und Salat",
-      "foto": "",
-      "aus": false,
-      "veg": false,
-      "tipp": true,
-      "allergene": ""
-    },
-    {
-      "id": "g2",
-      "bereich": "essen",
-      "kategorie": "Warme Küche",
-      "name": "Currywurst mit Pommes",
-      "menge": "",
-      "preis": 8.5,
-      "text": "",
-      "foto": "",
-      "aus": false,
-      "veg": false,
-      "tipp": false,
-      "allergene": ""
-    },
-    {
-      "id": "g3",
-      "bereich": "essen",
-      "kategorie": "Warme Küche",
-      "name": "Pizza Margherita",
-      "menge": "",
-      "preis": 8.9,
-      "text": "Tomate, Mozzarella, Basilikum",
-      "foto": "",
-      "aus": false,
-      "veg": true,
-      "tipp": false,
-      "allergene": ""
-    },
-    {
       "id": "g4",
       "bereich": "essen",
       "kategorie": "Snacks",
@@ -185,6 +143,20 @@
       "aus": false,
       "veg": false,
       "tipp": true,
+      "allergene": ""
+    },
+    {
+      "id": "gmy9akf2klgyh",
+      "bereich": "essen",
+      "kategorie": "Warme Küche",
+      "name": "Kräuter-Knoblauch-Baguette",
+      "menge": "",
+      "preis": 7.9,
+      "text": "",
+      "foto": "fotos/foto-my9alcvy.jpg",
+      "aus": false,
+      "veg": false,
+      "tipp": false,
       "allergene": ""
     }
   ]
