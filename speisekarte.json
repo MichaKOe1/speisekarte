@@ -172,6 +172,20 @@
       "veg": false,
       "tipp": false,
       "allergene": ""
+    },
+    {
+      "id": "gmy8ou3jra8fy",
+      "bereich": "getraenke",
+      "kategorie": "Heißgetränke",
+      "name": "milchkaffee",
+      "menge": "",
+      "preis": 2,
+      "text": "",
+      "foto": "",
+      "aus": false,
+      "veg": false,
+      "tipp": true,
+      "allergene": ""
     }
   ]
 }
