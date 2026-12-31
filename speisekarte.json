@@ -182,7 +182,7 @@
       "menge": "",
       "preis": 7.9,
       "text": "",
-      "foto": "fotos/foto-myc0eagz.jpg",
+      "foto": "fotos/raclettebrot-myc0gll0.jpg",
       "aus": false,
       "veg": false,
       "tipp": false,
@@ -200,6 +200,48 @@
       "aus": false,
       "veg": false,
       "tipp": true,
+      "allergene": ""
+    },
+    {
+      "id": "gmyc0gtwi3z9k",
+      "bereich": "essen",
+      "kategorie": "Baguette",
+      "name": "Rustikal",
+      "menge": "",
+      "preis": 8.2,
+      "text": "",
+      "foto": "fotos/foto-myc0gzr4.jpg",
+      "aus": false,
+      "veg": false,
+      "tipp": false,
+      "allergene": ""
+    },
+    {
+      "id": "gmyc0hi7i90sm",
+      "bereich": "essen",
+      "kategorie": "Baguette",
+      "name": "Pikant",
+      "menge": "",
+      "preis": 8.2,
+      "text": "",
+      "foto": "fotos/foto-myc0hmpu.jpg",
+      "aus": false,
+      "veg": false,
+      "tipp": false,
+      "allergene": ""
+    },
+    {
+      "id": "gmyc0i2lociyp",
+      "bereich": "essen",
+      "kategorie": "Baguette",
+      "name": "Salami",
+      "menge": "",
+      "preis": 8.2,
+      "text": "",
+      "foto": "fotos/foto-myc0i86z.jpg",
+      "aus": false,
+      "veg": false,
+      "tipp": false,
       "allergene": ""
     }
   ]
