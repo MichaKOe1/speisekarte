@@ -127,7 +127,7 @@
       "preis": 7.5,
       "text": "",
       "foto": "fotos/foto-my9alcvy.jpg",
-      "aus": false,
+      "aus": true,
       "veg": true,
       "tipp": false,
       "allergene": ""
@@ -169,7 +169,7 @@
       "preis": 8.2,
       "text": "",
       "foto": "fotos/tomate-mozzarella-mybzlnce.jpg",
-      "aus": false,
+      "aus": true,
       "veg": true,
       "tipp": false,
       "allergene": ""
