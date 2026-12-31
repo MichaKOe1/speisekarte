@@ -124,11 +124,11 @@
       "kategorie": "Baguette",
       "name": "Kräuter-Knoblauch-Baguette",
       "menge": "",
-      "preis": 7.9,
+      "preis": 7.5,
       "text": "",
       "foto": "fotos/foto-my9alcvy.jpg",
       "aus": false,
-      "veg": false,
+      "veg": true,
       "tipp": false,
       "allergene": ""
     },
@@ -156,7 +156,21 @@
       "text": "",
       "foto": "fotos/foto-mybze2op.jpg",
       "aus": false,
-      "veg": false,
+      "veg": true,
+      "tipp": false,
+      "allergene": ""
+    },
+    {
+      "id": "gmybzj279i2ab",
+      "bereich": "essen",
+      "kategorie": "Baguette",
+      "name": "Tomate-Mozzarella",
+      "menge": "",
+      "preis": 8.2,
+      "text": "",
+      "foto": "fotos/foto-mybzjn4h.jpg",
+      "aus": false,
+      "veg": true,
       "tipp": false,
       "allergene": ""
     }
