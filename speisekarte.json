@@ -131,6 +131,34 @@
       "veg": false,
       "tipp": false,
       "allergene": ""
+    },
+    {
+      "id": "gmybx173ewcej",
+      "bereich": "essen",
+      "kategorie": "Flammkuchen und Brote",
+      "name": "Elsässer",
+      "menge": "",
+      "preis": 10.5,
+      "text": "",
+      "foto": "fotos/foto-mybx2zzq.jpg",
+      "aus": false,
+      "veg": false,
+      "tipp": true,
+      "allergene": ""
+    },
+    {
+      "id": "gmybzdp8kjeor",
+      "bereich": "essen",
+      "kategorie": "Flammkuchen und Brote",
+      "name": "Mediterran",
+      "menge": "",
+      "preis": 10.5,
+      "text": "",
+      "foto": "fotos/foto-mybze2op.jpg",
+      "aus": false,
+      "veg": false,
+      "tipp": false,
+      "allergene": ""
     }
   ]
 }
