@@ -5,8 +5,7 @@
     "essen": {
       "name": "Essen",
       "kategorien": [
-        "Warme Küche",
-        "Snacks"
+        "Warme Küche"
       ]
     },
     "getraenke": {
@@ -19,34 +18,6 @@
     }
   },
   "gerichte": [
-    {
-      "id": "g4",
-      "bereich": "essen",
-      "kategorie": "Snacks",
-      "name": "Toast Hawaii",
-      "menge": "",
-      "preis": 6.5,
-      "text": "",
-      "foto": "",
-      "aus": false,
-      "veg": false,
-      "tipp": false,
-      "allergene": ""
-    },
-    {
-      "id": "g5",
-      "bereich": "essen",
-      "kategorie": "Snacks",
-      "name": "Brezel mit Butter",
-      "menge": "",
-      "preis": 2.8,
-      "text": "",
-      "foto": "",
-      "aus": false,
-      "veg": true,
-      "tipp": false,
-      "allergene": ""
-    },
     {
       "id": "g6",
       "bereich": "getraenke",
