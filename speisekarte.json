@@ -5,7 +5,9 @@
     "essen": {
       "name": "Essen",
       "kategorien": [
-        "Warme Küche"
+        "Baguette",
+        "Pizza",
+        "Flammkuchen und Brote"
       ]
     },
     "getraenke": {
@@ -119,7 +121,7 @@
     {
       "id": "gmy9akf2klgyh",
       "bereich": "essen",
-      "kategorie": "Warme Küche",
+      "kategorie": "Baguette",
       "name": "Kräuter-Knoblauch-Baguette",
       "menge": "",
       "preis": 7.9,
