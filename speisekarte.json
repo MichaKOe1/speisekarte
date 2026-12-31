@@ -173,6 +173,34 @@
       "veg": true,
       "tipp": false,
       "allergene": ""
+    },
+    {
+      "id": "gmyc0e2lhw7f2",
+      "bereich": "essen",
+      "kategorie": "Flammkuchen und Brote",
+      "name": "Raclettebrot",
+      "menge": "",
+      "preis": 7.9,
+      "text": "",
+      "foto": "fotos/foto-myc0eagz.jpg",
+      "aus": false,
+      "veg": false,
+      "tipp": false,
+      "allergene": ""
+    },
+    {
+      "id": "gmyc0f2vkwzkr",
+      "bereich": "essen",
+      "kategorie": "Flammkuchen und Brote",
+      "name": "Holzfällerbrot",
+      "menge": "",
+      "preis": 7.9,
+      "text": "",
+      "foto": "fotos/foto-myc0f70d.jpg",
+      "aus": false,
+      "veg": false,
+      "tipp": true,
+      "allergene": ""
     }
   ]
 }
